@@ -235,6 +235,8 @@ function resolveKey(name){
   return null;
 }
 function fimgsOf(name){
+  const low=(name||"").toLowerCase();
+  if(low=== "cardamom") return "../assets/note-images/Cardamom.jpg";
   const key=resolveKey(name);
   if(key&&NOTES_DB[key]&&NOTES_DB[key].id) return `https://fimgs.net/mdimg/sastojci/t.${NOTES_DB[key].id}.jpg`;
   return null;
@@ -382,7 +384,7 @@ async function doExport(cardId,fmt){
     await new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res)));
     // Bypass CORS ala 18. Notes Parfum: proxy wsrv.nl agar fimgs ikut ke-render
     imgs.forEach(i=>{
-      if(i.src.startsWith("data:")) return;
+      if(i.src.startsWith("data:") || i.src.includes("/assets/note-images/")) return;
       i.crossOrigin="anonymous";
       i.src="https://wsrv.nl/?url="+encodeURIComponent(i.src)+"&cors=1";
     });
