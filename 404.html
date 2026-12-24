@@ -3,16 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=/" />
-  <link rel="canonical" href="https://tjoomde.my.id/" />
-  <title>Tjoomde — Coming Soon</title>
+  <title>404 — Halaman Tidak Ditemukan | Tjoomde</title>
+  <script>
+    (function () {
+      var ROUTES = {
+        "9-am-dive": "9-AM-Dive",
+        "9-pm-night-out": "9-PM-Night-Out",
+        "9-pm-rebel-sweet-version": "9-PM-Rebel-Sweet-Version",
+        "amber-oud-glow": "Amber-Oud-Glow",
+        "blooming-bouquet": "Blooming-Bouquet",
+        "bois-imperial": "Bois-Imperial",
+        "california-club": "California-Club",
+        "california-signature": "California-Signature",
+        "candy-love-escada": "Candy-Love-Escada",
+        "creed-aventus-absolu": "Creed-Aventus-Absolu",
+        "eos": "EOS",
+        "green-tea": "Green-Tea",
+        "havicat": "Havicat",
+        "hawas-ice": "Hawas-Ice",
+        "hudson-valley": "Hudson-Valley",
+        "kirke-tiziana-terenzi": "Kirke-Tiziana-Terenzi",
+        "kreasi-berry-candies": "Kreasi-Berry-Candies",
+        "lv-afternoon-swim": "LV-Afternoon-Swim",
+        "lavender-musk": "Lavender-Musk",
+        "le-male-elixir": "Le-Male-Elixir",
+        "myslf": "MYSLF",
+        "marbella": "Marbella",
+        "marshmallow": "Marshmallow",
+        "miami-tabac": "Miami-Tabac",
+        "my-way-nectar": "My-Way-Nectar",
+        "mykonos-crimson": "Mykonos-Crimson",
+        "mykonos-pink-drops": "Mykonos-Pink-Drops",
+        "on-the-rocks": "On-The-Rocks",
+        "philea": "Philea",
+        "sauvage-elixir": "Sauvage-Elixir",
+        "silver-scent-jacques-bogart": "Silver-Scent-Jacques-Bogart",
+        "teh-keraton": "Teh-Keraton",
+        "the-noir-xx": "The-Noir-XX",
+        "untamed": "Untamed",
+        "vibrato": "Vibrato",
+        "wulong-cha": "Wulong-Cha",
+        "wulong-cha-nishane": "Wulong-Cha",
+        "admin": "admin"
+      };
+      var path = window.location.pathname;
+      var parts = path.replace(/^\/+|\/+$/g, "").split("/");
+      var first = parts[0] || "";
+      var decoded = first;
+      try { decoded = decodeURIComponent(first); } catch (e) {}
+      var key = decoded.toLowerCase();
+      var target = ROUTES[key];
+      if (target && first !== target) {
+        parts[0] = target;
+        var trailing = (path.endsWith("/") || parts.length === 1) ? "/" : "";
+        window.location.replace("/" + parts.join("/") + trailing + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
   <style>
     body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAFAF8;color:#141414;font-family:system-ui,sans-serif;text-align:center;padding:24px}
     a{color:#141414}
   </style>
 </head>
 <body>
-  <p>Halaman tidak ditemukan — mengalihkan ke Coming Soon…<br />
-  <a href="/">Klik di sini jika tidak teralihkan otomatis</a></p>
+  <p>Halaman tidak ditemukan.<br />
+  <a href="/">Kembali ke Beranda</a></p>
 </body>
 </html>
