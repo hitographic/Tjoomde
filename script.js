@@ -1,89 +1,120 @@
-// Homepage catalog — data from assets/variants.js (generated from Data/Tjoomde.xlsx)
-const WA_NUMBER = "6281384812214"; // WA Tjoomde
+const main = document.querySelector('main');
+const questions = [
+  ['Aroma apa yang kamu suka?', ['Segar','Floral','Hangat'], 'Kategori aroma mengikuti pengelompokan koleksi Tjoomde.'],
+  ['Nuansa mana yang kamu pilih?', ['Buah','Rempah','Bunga'], 'Kami mencari nuansa ini dari aroma pembuka hingga aroma akhir.'],
+  ['Aroma akhir favoritmu?', ['Musk','Vanila','Kayu'], 'Aroma akhir adalah wangi yang tertinggal setelah parfum mengering.']
+];
+const accents = [/apple|pear|berry|fruit|peach|mango|orange|lemon|pineapple|lychee|plum|mandarin|cherry|grape|melon/i,
+  /pepper|cardamom|cinnamon|saffron|ginger|nutmeg|clove|spic/i,
+  /rose|floral|blossom|jasmine|violet|iris|orchid|lavender|lily|ylang/i];
+const bases = [/musk/i,/vanilla|vanilin/i,/wood|cedar|oud|vetiver|sandal/i];
+let answers = [null,null,null];
+let step = 0;
 
-let lang = localStorage.getItem("tjoomde-lang") || "id";
-let filter = "all";
-
-function waLink(text) {
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+function score(v) {
+  const [family, accent, base] = answers;
+  return Number(v.cat === ['fresh','floral','warm'][family])*4
+    + Number([ ...v.top, ...v.mid, ...v.base ].some(note => accents[accent]?.test(note)))*2
+    + Number(v.base.some(note => bases[base]?.test(note)));
 }
 
-function renderProducts() {
-  const grid = document.getElementById("productGrid");
-  grid.innerHTML = "";
-  VARIANTS.filter(p => filter === "all" || p.cat === filter).forEach(p => {
-    const notes = (p.top || []).slice(0, 3).join(" • ");
-    const insp = p.inspiration ? `<p class="insp-small">${p.inspiration}</p>` : "";
-    const el = document.createElement("div");
-    el.className = "card";
-    el.innerHTML = `
-      <div class="card-body">
-        <h3>${p.name}</h3>
-        ${insp}
-        <span class="tag">EDP • 50ml</span>
-        <p class="notes">${notes}</p>
-        <div class="card-btns">
-          <a class="order btn-outline" style="text-decoration:none;padding:9px 16px;font-size:.86rem" href="${p.slug}/">${lang === "id" ? "Detail →" : "Details →"}</a>
-          <button class="order" data-p="${p.slug}">Order →</button>
-        </div>
-      </div>`;
-    grid.appendChild(el);
-  });
-  grid.querySelectorAll(".order[data-p]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const p = VARIANTS.find(x => x.slug === btn.dataset.p);
-      const msg = lang === "id"
-        ? `Halo Tjoomde! Saya mau order ${p.name} 50ml EDP. Apakah masih ready?`
-        : `Hi Tjoomde! I'd like to order ${p.name} 50ml EDP. Is it available?`;
-      window.open(waLink(msg), "_blank");
-    });
-  });
-  const count = document.getElementById("variantCount");
-  if (count) count.textContent = VARIANTS.length;
+function hasPhoto(v) {
+  return v.no <= 30 || v.no === 38 || (v.no >= 45 && v.no <= 84);
 }
 
-function applyLang() {
-  document.documentElement.lang = lang === "id" ? "id" : "en";
-  document.querySelectorAll("[data-id]").forEach(el => {
-    el.textContent = lang === "id" ? el.dataset.id : el.dataset.en;
-  });
-  document.getElementById("btnID").classList.toggle("active", lang === "id");
-  document.getElementById("btnEN").classList.toggle("active", lang === "en");
-  localStorage.setItem("tjoomde-lang", lang);
-  renderProducts();
-  document.querySelectorAll(".chip").forEach(c => {
-    if (c.dataset.filter === "all") c.textContent = lang === "id" ? "Semua" : "All";
-    if (c.dataset.filter === "warm") c.textContent = lang === "id" ? "Warm" : "Warm";
-  });
+function product(v, preview=false) {
+  const link = document.createElement('a');
+  link.href = v.dir + '/';
+  link.innerHTML = '<div class="photo"><img alt=""></div><strong></strong>';
+  const img = link.querySelector('img');
+  img.loading = preview ? 'eager' : 'lazy';
+  img.onerror = () => { img.parentElement.textContent = v.name.slice(0,1); };
+  if (hasPhoto(v)) img.src = 'assets/thumbs/' + v.dir + '.jpg';
+  else img.onerror();
+  link.querySelector('strong').textContent = v.name;
+  if (preview) return link;
+  const article = document.createElement('article');
+  const notes = document.createElement('small');
+  notes.textContent = [v.top[0],v.mid[0],v.base[0]].filter(Boolean).join(' · ');
+  const price = document.createElement('p');
+  price.textContent = (v.price30 === '—' ? 'Tanya harga' : v.price30) + ' / 30 ml';
+  const buy = document.createElement('a');
+  buy.className = 'buy';
+  buy.textContent = 'Checkout WhatsApp ↗';
+  buy.href = 'https://wa.me/6281384812214?text=' + encodeURIComponent(
+    'Halo Tjoomde! Saya ingin pesan ' + v.name + ' Extrait de Parfum 30 ml. Apakah masih tersedia?');
+  buy.target = '_blank';
+  buy.rel = 'noopener';
+  article.append(link,notes,price,buy);
+  return article;
 }
 
-document.getElementById("btnID").addEventListener("click", () => { lang = "id"; applyLang(); });
-document.getElementById("btnEN").addEventListener("click", () => { lang = "en"; applyLang(); });
-
-document.querySelectorAll(".chip").forEach(chip => {
-  chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-    chip.classList.add("active");
-    filter = chip.dataset.filter;
-    renderProducts();
-  });
-});
-
-function generalWA() {
-  const msg = lang === "id"
-    ? "Halo Tjoomde! Saya bingung pilih aroma. Aktivitas saya: [kantor/outdoor/malam]. Tolong rekomendasikan ya."
-    : "Hi Tjoomde! I need scent advice. My routine: [office/outdoor/night]. Please recommend.";
-  window.open(waLink(msg), "_blank");
+function previews() {
+  const pool = VARIANTS.filter(hasPhoto);
+  // Spread the initial selection across the collection and keep ties stable.
+  pool.sort((a,b) => score(b)-score(a) || (a.no*37%89)-(b.no*37%89));
+  document.querySelector('.stage').replaceChildren(...pool.slice(0,12).map(v => product(v,true)));
 }
-document.getElementById("waGeneral").addEventListener("click", generalWA);
-document.getElementById("waGeneral2").addEventListener("click", generalWA);
 
-document.getElementById("burger").addEventListener("click", () => {
-  document.getElementById("navLinks").classList.toggle("open");
-});
-document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => {
-  document.getElementById("navLinks").classList.remove("open");
-}));
+function quiz() {
+  const [title,choices,hint] = questions[step];
+  main.className = 'quiz';
+  main.innerHTML = `
+    <div class="stage" aria-label="Pilihan parfum"></div>
+    <section>
+      <div class="row"><button id="back" aria-label="Kembali" ${step ? '' : 'disabled'}>←</button>
+      <div><small>PERTANYAAN 0${step+1} / 03</small><h1 tabindex="-1">${title}</h1></div>
+      <button id="next" aria-label="${step===2?'Lihat hasil':'Lanjut'}">→</button></div>
+      <div class="choices">${choices.map(label=>'<button>'+label+'</button>').join('')}</div>
+      <div class="foot"><details><summary>Info aroma</summary>${hint}</details><button id="skip">Lewati</button></div>
+    </section>`;
+  const buttons = [...main.querySelectorAll('.choices button')];
+  function update() {
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',answers[step]===i));
+    main.querySelector('#next').disabled = answers[step] === null;
+    previews();
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{ answers[step]=i; update(); });
+  function advance() {
+    if (step===2) location.hash='hasil';
+    else { step++; quiz(); }
+  }
+  main.querySelector('#back').onclick=()=>{ step--; quiz(); };
+  main.querySelector('#skip').onclick=()=>{ answers[step]=null; advance(); };
+  main.querySelector('#next').onclick=advance;
+  update();
+  main.querySelector('h1').focus({preventScroll:true});
+}
 
-document.getElementById("year").textContent = new Date().getFullYear();
-applyLang();
+function route() {
+  window.scrollTo(0,0);
+  const page = location.hash.slice(1);
+  if (!['collection','hasil','about','contact'].includes(page)) return quiz();
+  main.className = 'catalog';
+  main.innerHTML = '<a href="#">← Cari parfum</a>';
+  if(page==='about'||page==='contact'){
+    main.innerHTML += '<h1>Tjoomde</h1><p>Jelajahi koleksi Extrait de Parfum 30 ml kami.</p><a href="#collection">Lihat koleksi</a> · <a href="https://wa.me/6281384812214">Hubungi via WhatsApp ↗</a>';
+    return;
+  }
+  const result = page==='hasil' && answers.some(a=>a!==null);
+  main.innerHTML += result ? '<h1>Pilihan untukmu</h1><p></p><button>Mulai lagi ↻</button>'
+    : '<h1>Koleksi parfum</h1><input type="search" aria-label="Cari nama atau aroma" placeholder="Cari nama atau aroma…">';
+  const grid = document.createElement('div');
+  grid.className='grid';
+  main.append(grid);
+  function list(items){
+    grid.replaceChildren(...items.map(v=>product(v)));
+    if(!items.length) grid.textContent='Parfum tidak ditemukan.';
+  }
+  if(result){
+    main.querySelector('p').textContent=answers.map((a,i)=>questions[i][1][a]).filter(Boolean).join(' · ');
+    main.querySelector('button').onclick=()=>{ answers.fill(null); step=0; location.hash=''; };
+    list([...VARIANTS].sort((a,b)=>score(b)-score(a)).slice(0,3));
+  } else {
+    const input=main.querySelector('input');
+    input.oninput=()=>list(VARIANTS.filter(v=>[v.name,...v.top,...v.mid,...v.base].join(' ').toLowerCase().includes(input.value.trim().toLowerCase())));
+    list(VARIANTS);
+  }
+}
+window.addEventListener('hashchange',route);
+route();

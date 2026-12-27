@@ -1,59 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tjoomde — Coming Soon</title>
-  <meta name="description" content="Tjoomde — Extrait de Parfum 30ml. Halaman sedang disiapkan. Coming soon." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111111'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='serif'>T</text></svg>" />
-  <style>
-    :root{--bg:#FAFAF8;--ink:#141414;--muted:#6f6e6a;--line:#e7e2d8}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
-    .announce{background:#111;color:#fff;text-align:center;font-size:.82rem;padding:9px 12px;letter-spacing:.06em}
-    main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 22px}
-    .eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
-    h1{font-family:'Fraunces',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;font-size:clamp(2.6rem,7vw,4.6rem);margin:0 0 18px}
-    h1 em{font-style:italic;font-weight:300}
-    .sub{color:#3d3d3b;font-size:1.05rem;max-width:32rem;margin:0}
-    .sub .en{display:block;color:var(--muted);font-size:.95rem;margin-top:6px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
-    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;font-size:.95rem;font-weight:600;text-decoration:none;border:1px solid #111;transition:.18s}
-    .btn-dark{background:#111;color:#fff}
-    .btn-dark:hover{transform:translateY(-1px)}
-    .btn-ghost{background:transparent;color:#111}
-    .btn-ghost:hover{background:#111;color:#fff}
-    .meta{display:flex;gap:26px;justify-content:center;border-top:1px solid var(--line);padding-top:18px;margin-top:44px;font-size:.85rem;color:var(--muted)}
-    footer{border-top:1px solid var(--line);padding:20px 22px;text-align:center;font-size:.85rem;color:var(--muted)}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temukan parfum kamu — Tjoomde</title>
+<meta name="description" content="Temukan Extrait de Parfum 30 ml dari Tjoomde sesuai selera kamu dan pesan lewat WhatsApp.">
+<link rel="stylesheet" href="finder.css">
+<script defer src="assets/variants.js"></script>
+<script defer src="script.js"></script>
 </head>
 <body>
-  <div class="announce">TJOOMDE • EXTRAIT DE PARFUM 30ML</div>
-
-  <main>
-    <p class="eyebrow">Tjoomde</p>
-    <h1>Coming <em>Soon.</em></h1>
-    <p class="sub">
-      Situs kami sedang disiapkan. Koleksi pertama sudah bisa dilihat — Hawas Ice.
-      <span class="en">Our site is being prepared. The first collection is available — Hawas Ice.</span>
-    </p>
-
-    <div class="actions">
-      <a class="btn btn-dark" href="Hawas-Ice/">Lihat Hawas Ice →</a>
-      <a class="btn btn-ghost" href="https://wa.me/6281384812214?text=Halo%20Tjoomde!%20Mau%20tanya%20Hawas%20Ice%2030ml." target="_blank" rel="noopener">Tanya via WhatsApp →</a>
-    </div>
-
-    <div class="meta">
-      <span>Extrait de Parfum • 30ml</span>
-      <span>tjoomde.my.id</span>
-    </div>
-  </main>
-
-  <footer>© <span id="year"></span> Tjoomde. Semua halaman lain sedang menyusul.</footer>
-
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<header>
+<a href="#" aria-label="Beranda Tjoomde"><img src="assets/logo.png" alt="Tjoomde"></a>
+<nav><a href="#collection">Koleksi</a><a href="https://wa.me/6281384812214" target="_blank" rel="noopener">WhatsApp ↗</a></nav>
+</header>
+<main><noscript>Aktifkan JavaScript untuk menemukan parfum atau hubungi kami lewat WhatsApp.</noscript></main>
 </body>
 </html>
