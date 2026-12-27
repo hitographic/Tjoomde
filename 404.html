@@ -7,60 +7,835 @@
   <script>
     (function () {
       var ROUTES = {
-        "9-am-dive": "9-AM-Dive",
-        "9-pm-night-out": "9-PM-Night-Out",
-        "9-pm-rebel-sweet-version": "9-PM-Rebel-Sweet-Version",
-        "amber-oud-glow": "Amber-Oud-Glow",
-        "blooming-bouquet": "Blooming-Bouquet",
-        "bois-imperial": "Bois-Imperial",
-        "california-club": "California-Club",
-        "california-signature": "California-Signature",
-        "candy-love-escada": "Candy-Love-Escada",
-        "creed-aventus-absolu": "Creed-Aventus-Absolu",
-        "eos": "EOS",
-        "green-tea": "Green-Tea",
-        "havicat": "Havicat",
-        "hawas-ice": "Hawas-Ice",
-        "hudson-valley": "Hudson-Valley",
-        "kirke-tiziana-terenzi": "Kirke-Tiziana-Terenzi",
-        "kreasi-berry-candies": "Kreasi-Berry-Candies",
-        "lv-afternoon-swim": "LV-Afternoon-Swim",
-        "lavender-musk": "Lavender-Musk",
-        "le-male-elixir": "Le-Male-Elixir",
-        "myslf": "MYSLF",
-        "marbella": "Marbella",
-        "marshmallow": "Marshmallow",
-        "miami-tabac": "Miami-Tabac",
-        "my-way-nectar": "My-Way-Nectar",
-        "mykonos-crimson": "Mykonos-Crimson",
-        "mykonos-pink-drops": "Mykonos-Pink-Drops",
-        "on-the-rocks": "On-The-Rocks",
-        "philea": "Philea",
-        "sauvage-elixir": "Sauvage-Elixir",
-        "silver-scent-jacques-bogart": "Silver-Scent-Jacques-Bogart",
-        "teh-keraton": "Teh-Keraton",
-        "the-noir-xx": "The-Noir-XX",
-        "untamed": "Untamed",
-        "vibrato": "Vibrato",
-        "wulong-cha": "Wulong-Cha",
-        "wulong-cha-nishane": "Wulong-Cha",
-        "admin": "admin"
+        "1-million-lucky": {
+          "dir": "13-1-Million-Lucky",
+          "slug": "1-Million-Lucky"
+        },
+        "1-my-way": {
+          "dir": "1-My-Way",
+          "slug": "My-Way"
+        },
+        "10-angels-share": {
+          "dir": "10-Angels-Share",
+          "slug": "Angels-Share"
+        },
+        "11-darker-shade-of-orgasm": {
+          "dir": "11-Darker-Shade-of-Orgasm",
+          "slug": "Darker-Shade-of-Orgasm"
+        },
+        "12-orgasm": {
+          "dir": "12-Orgasm",
+          "slug": "Orgasm"
+        },
+        "13-1-million-lucky": {
+          "dir": "13-1-Million-Lucky",
+          "slug": "1-Million-Lucky"
+        },
+        "14-scandalous": {
+          "dir": "14-Scandalous",
+          "slug": "Scandalous"
+        },
+        "15-khamrah": {
+          "dir": "15-Khamrah",
+          "slug": "Khamrah"
+        },
+        "16-oud-for-greatness": {
+          "dir": "16-Oud-for-Greatness",
+          "slug": "Oud-for-Greatness"
+        },
+        "17-yara-pink": {
+          "dir": "17-Yara-Pink",
+          "slug": "Yara-Pink"
+        },
+        "18-oud-bukiyah": {
+          "dir": "18-Oud-Bukiyah",
+          "slug": "Oud-Bukiyah"
+        },
+        "19-moroccan-sunset": {
+          "dir": "19-Moroccan-Sunset",
+          "slug": "Moroccan-Sunset"
+        },
+        "2-s-o-t-b": {
+          "dir": "2-S-O-T-B",
+          "slug": "S-O-T-B"
+        },
+        "20-pink-chiffon": {
+          "dir": "20-Pink-Chiffon",
+          "slug": "Pink-Chiffon"
+        },
+        "21-hawas-ice": {
+          "dir": "21-Hawas-Ice",
+          "slug": "Hawas-Ice"
+        },
+        "22-marfa": {
+          "dir": "22-Marfa",
+          "slug": "Marfa"
+        },
+        "23-lombre-dans-leau": {
+          "dir": "23-LOmbre-Dans-LEau",
+          "slug": "LOmbre-Dans-LEau"
+        },
+        "24-yeesel-ye": {
+          "dir": "24-YeeSel-Ye",
+          "slug": "YeeSel-Ye"
+        },
+        "25-farhampton": {
+          "dir": "25-Farhampton",
+          "slug": "Farhampton"
+        },
+        "26-blue-talisman": {
+          "dir": "26-Blue-Talisman",
+          "slug": "Blue-Talisman"
+        },
+        "27-eros-flame": {
+          "dir": "27-Eros-Flame",
+          "slug": "Eros-Flame"
+        },
+        "28-kreasi-dark-oud-rose": {
+          "dir": "28-Kreasi-Dark-Oud-Rose",
+          "slug": "Kreasi-Dark-Oud-Rose"
+        },
+        "29-reef-33": {
+          "dir": "29-Reef-33",
+          "slug": "Reef-33"
+        },
+        "3-amor-amor": {
+          "dir": "3-Amor-Amor",
+          "slug": "Amor-Amor"
+        },
+        "30-symphony": {
+          "dir": "30-Symphony",
+          "slug": "Symphony"
+        },
+        "31-monarcho-royal": {
+          "dir": "31-Monarcho-Royal",
+          "slug": "Monarcho-Royal"
+        },
+        "32-khamrah-qahwa": {
+          "dir": "32-Khamrah-Qahwa",
+          "slug": "Khamrah-Qahwa"
+        },
+        "33-erba-pura": {
+          "dir": "33-Erba-Pura",
+          "slug": "Erba-Pura"
+        },
+        "34-deline-exclusif": {
+          "dir": "34-Deline-Exclusif",
+          "slug": "Deline-Exclusif"
+        },
+        "35-light-blue": {
+          "dir": "35-Light-Blue",
+          "slug": "Light-Blue"
+        },
+        "36-limperatrice": {
+          "dir": "36-LImperatrice",
+          "slug": "LImperatrice"
+        },
+        "37-sauvage": {
+          "dir": "37-Sauvage",
+          "slug": "Sauvage"
+        },
+        "38-imagination": {
+          "dir": "38-Imagination",
+          "slug": "Imagination"
+        },
+        "39-pentahouse": {
+          "dir": "39-PentaHouse",
+          "slug": "PentaHouse"
+        },
+        "4-black-opium": {
+          "dir": "4-Black-Opium",
+          "slug": "Black-Opium"
+        },
+        "40-dreamescape": {
+          "dir": "40-DreamEscape",
+          "slug": "DreamEscape"
+        },
+        "41-invictus": {
+          "dir": "41-Invictus",
+          "slug": "Invictus"
+        },
+        "42-black-opium-extra-coffee": {
+          "dir": "42-Black-Opium-Extra-Coffee",
+          "slug": "Black-Opium-Extra-Coffee"
+        },
+        "43-stronger-with-you-intensely": {
+          "dir": "43-Stronger-With-You-Intensely",
+          "slug": "Stronger-With-You-Intensely"
+        },
+        "44-le-male-le-parfum": {
+          "dir": "44-Le-Male-Le-Parfum",
+          "slug": "Le-Male-Le-Parfum"
+        },
+        "45-marshmallow-81": {
+          "dir": "45-Marshmallow-81",
+          "slug": "Marshmallow-81"
+        },
+        "46-afternoon-swim": {
+          "dir": "46-Afternoon-Swim",
+          "slug": "Afternoon-Swim"
+        },
+        "47-kirke": {
+          "dir": "47-Kirke",
+          "slug": "Kirke"
+        },
+        "48-crimson": {
+          "dir": "48-Crimson",
+          "slug": "Crimson"
+        },
+        "49-candy-love": {
+          "dir": "49-Candy-Love",
+          "slug": "Candy-Love"
+        },
+        "5-libre": {
+          "dir": "5-Libre",
+          "slug": "Libre"
+        },
+        "50-berry-candy": {
+          "dir": "50-Berry-Candy",
+          "slug": "Berry-Candy"
+        },
+        "51-bianco-latte": {
+          "dir": "51-Bianco-Latte",
+          "slug": "Bianco-Latte"
+        },
+        "52-wulong-cha": {
+          "dir": "52-Wulong-Cha",
+          "slug": "Wulong-Cha"
+        },
+        "53-crd-aventus-absolu": {
+          "dir": "53-CRD-Aventus-Absolu",
+          "slug": "CRD-Aventus-Absolu"
+        },
+        "54-bal-dafrique": {
+          "dir": "54-Bal-dafrique",
+          "slug": "Bal-dafrique"
+        },
+        "55-silver-mountain-water": {
+          "dir": "55-Silver-Mountain-Water",
+          "slug": "Silver-Mountain-Water"
+        },
+        "56-club-of-california": {
+          "dir": "56-Club-of-California",
+          "slug": "Club-of-California"
+        },
+        "57-signature-of-california": {
+          "dir": "57-Signature-of-California",
+          "slug": "Signature-of-California"
+        },
+        "58-on-the-rock": {
+          "dir": "58-On-The-Rock",
+          "slug": "On-The-Rock"
+        },
+        "59-enchantiq": {
+          "dir": "59-Enchantiq",
+          "slug": "Enchantiq"
+        },
+        "6-coconut-passion": {
+          "dir": "6-Coconut-Passion",
+          "slug": "Coconut-Passion"
+        },
+        "60-green-tea": {
+          "dir": "60-Green-Tea",
+          "slug": "Green-Tea"
+        },
+        "61-silver-scent-jacques-bogart": {
+          "dir": "61-Silver-Scent-Jacques-Bogart",
+          "slug": "Silver-Scent-Jacques-Bogart"
+        },
+        "62-havicat": {
+          "dir": "62-Havicat",
+          "slug": "Havicat"
+        },
+        "63-my-way-nectar": {
+          "dir": "63-My-Way-Nectar",
+          "slug": "My-Way-Nectar"
+        },
+        "64-yeesel-myslf": {
+          "dir": "64-YeeSel-MYSLF",
+          "slug": "YeeSel-MYSLF"
+        },
+        "65-fructo-fougere": {
+          "dir": "65-Fructo-Fougere",
+          "slug": "Fructo-Fougere"
+        },
+        "66-sorentos": {
+          "dir": "66-Sorentos",
+          "slug": "Sorentos"
+        },
+        "67-night-out": {
+          "dir": "67-Night-Out",
+          "slug": "Night-Out"
+        },
+        "68-marbella": {
+          "dir": "68-Marbella",
+          "slug": "Marbella"
+        },
+        "69-philea": {
+          "dir": "69-Philea",
+          "slug": "Philea"
+        },
+        "7-9-pm-rebel": {
+          "dir": "7-9-PM-Rebel",
+          "slug": "9-PM-Rebel"
+        },
+        "70-eos": {
+          "dir": "70-EOS",
+          "slug": "EOS"
+        },
+        "71-lavender-veil": {
+          "dir": "71-Lavender-Veil",
+          "slug": "Lavender-Veil"
+        },
+        "72-bois-imperial": {
+          "dir": "72-Bois-Imperial",
+          "slug": "Bois-Imperial"
+        },
+        "73-the-noir-xx": {
+          "dir": "73-The-Noir-XX",
+          "slug": "The-Noir-XX"
+        },
+        "74-tabac-28-miami": {
+          "dir": "74-Tabac-28-Miami",
+          "slug": "Tabac-28-Miami"
+        },
+        "75-le-male-elixir": {
+          "dir": "75-Le-Male-Elixir",
+          "slug": "Le-Male-Elixir"
+        },
+        "76-savage-elixir": {
+          "dir": "76-Savage-Elixir",
+          "slug": "Savage-Elixir"
+        },
+        "77-teh-keraton": {
+          "dir": "77-Teh-Keraton",
+          "slug": "Teh-Keraton"
+        },
+        "78-amber-oud-glow": {
+          "dir": "78-Amber-Oud-Glow",
+          "slug": "Amber-Oud-Glow"
+        },
+        "79-9-pm-rebel-sweet-version": {
+          "dir": "79-9-PM-Rebel-Sweet-Version",
+          "slug": "9-PM-Rebel-Sweet-Version"
+        },
+        "8-red-tobacco": {
+          "dir": "8-Red-Tobacco",
+          "slug": "Red-Tobacco"
+        },
+        "80-supermacy-collectors-edition": {
+          "dir": "80-Supermacy-Collectors-Edition",
+          "slug": "Supermacy-Collectors-Edition"
+        },
+        "81-stellar-times": {
+          "dir": "81-Stellar-Times",
+          "slug": "Stellar-Times"
+        },
+        "82-santal-33": {
+          "dir": "82-Santal-33",
+          "slug": "Santal-33"
+        },
+        "83-tuberoza-x": {
+          "dir": "83-Tuberoza-x",
+          "slug": "Tuberoza-x"
+        },
+        "84-burberry-her-elixir": {
+          "dir": "84-Burberry-Her-Elixir",
+          "slug": "Burberry-Her-Elixir"
+        },
+        "85-ameer-al-oudh": {
+          "dir": "85-Ameer-Al-Oudh",
+          "slug": "Ameer-Al-Oudh"
+        },
+        "86-ameer-al-oudh-intense": {
+          "dir": "86-Ameer-Al-Oudh-Intense",
+          "slug": "Ameer-Al-Oudh-Intense"
+        },
+        "87-only-the-brave": {
+          "dir": "87-Only-The-Brave",
+          "slug": "Only-The-Brave"
+        },
+        "9-am-dive": {
+          "dir": "65-Fructo-Fougere",
+          "slug": "Fructo-Fougere"
+        },
+        "9-pm-night-out": {
+          "dir": "67-Night-Out",
+          "slug": "Night-Out"
+        },
+        "9-pm-rebel": {
+          "dir": "7-9-PM-Rebel",
+          "slug": "9-PM-Rebel"
+        },
+        "9-pm-rebel-sweet-version": {
+          "dir": "79-9-PM-Rebel-Sweet-Version",
+          "slug": "9-PM-Rebel-Sweet-Version"
+        },
+        "9-roses-vanille": {
+          "dir": "9-Roses-Vanille",
+          "slug": "Roses-Vanille"
+        },
+        "afternoon-swim": {
+          "dir": "46-Afternoon-Swim",
+          "slug": "Afternoon-Swim"
+        },
+        "amber-oud-glow": {
+          "dir": "78-Amber-Oud-Glow",
+          "slug": "Amber-Oud-Glow"
+        },
+        "ameer-al-oudh": {
+          "dir": "85-Ameer-Al-Oudh",
+          "slug": "Ameer-Al-Oudh"
+        },
+        "ameer-al-oudh-intense": {
+          "dir": "86-Ameer-Al-Oudh-Intense",
+          "slug": "Ameer-Al-Oudh-Intense"
+        },
+        "amor-amor": {
+          "dir": "3-Amor-Amor",
+          "slug": "Amor-Amor"
+        },
+        "angels-share": {
+          "dir": "10-Angels-Share",
+          "slug": "Angels-Share"
+        },
+        "bal-dafrique": {
+          "dir": "54-Bal-dafrique",
+          "slug": "Bal-dafrique"
+        },
+        "berry-candy": {
+          "dir": "50-Berry-Candy",
+          "slug": "Berry-Candy"
+        },
+        "bianco-latte": {
+          "dir": "51-Bianco-Latte",
+          "slug": "Bianco-Latte"
+        },
+        "black-opium": {
+          "dir": "4-Black-Opium",
+          "slug": "Black-Opium"
+        },
+        "black-opium-extra-coffee": {
+          "dir": "42-Black-Opium-Extra-Coffee",
+          "slug": "Black-Opium-Extra-Coffee"
+        },
+        "blooming-bouquet": {
+          "dir": "59-Enchantiq",
+          "slug": "Enchantiq"
+        },
+        "blue-talisman": {
+          "dir": "26-Blue-Talisman",
+          "slug": "Blue-Talisman"
+        },
+        "bois-imperial": {
+          "dir": "72-Bois-Imperial",
+          "slug": "Bois-Imperial"
+        },
+        "burberry-her-elixir": {
+          "dir": "84-Burberry-Her-Elixir",
+          "slug": "Burberry-Her-Elixir"
+        },
+        "california-club": {
+          "dir": "56-Club-of-California",
+          "slug": "Club-of-California"
+        },
+        "california-signature": {
+          "dir": "57-Signature-of-California",
+          "slug": "Signature-of-California"
+        },
+        "candy-love": {
+          "dir": "49-Candy-Love",
+          "slug": "Candy-Love"
+        },
+        "candy-love-escada": {
+          "dir": "49-Candy-Love",
+          "slug": "Candy-Love"
+        },
+        "club-of-california": {
+          "dir": "56-Club-of-California",
+          "slug": "Club-of-California"
+        },
+        "coconut-passion": {
+          "dir": "6-Coconut-Passion",
+          "slug": "Coconut-Passion"
+        },
+        "crd-aventus-absolu": {
+          "dir": "53-CRD-Aventus-Absolu",
+          "slug": "CRD-Aventus-Absolu"
+        },
+        "creed-aventus-absolu": {
+          "dir": "53-CRD-Aventus-Absolu",
+          "slug": "CRD-Aventus-Absolu"
+        },
+        "crimson": {
+          "dir": "48-Crimson",
+          "slug": "Crimson"
+        },
+        "darker-shade-of-orgasm": {
+          "dir": "11-Darker-Shade-of-Orgasm",
+          "slug": "Darker-Shade-of-Orgasm"
+        },
+        "deline-exclusif": {
+          "dir": "34-Deline-Exclusif",
+          "slug": "Deline-Exclusif"
+        },
+        "dreamescape": {
+          "dir": "40-DreamEscape",
+          "slug": "DreamEscape"
+        },
+        "enchantiq": {
+          "dir": "59-Enchantiq",
+          "slug": "Enchantiq"
+        },
+        "eos": {
+          "dir": "70-EOS",
+          "slug": "EOS"
+        },
+        "erba-pura": {
+          "dir": "33-Erba-Pura",
+          "slug": "Erba-Pura"
+        },
+        "eros-flame": {
+          "dir": "27-Eros-Flame",
+          "slug": "Eros-Flame"
+        },
+        "farhampton": {
+          "dir": "25-Farhampton",
+          "slug": "Farhampton"
+        },
+        "fructo-fougere": {
+          "dir": "65-Fructo-Fougere",
+          "slug": "Fructo-Fougere"
+        },
+        "green-tea": {
+          "dir": "60-Green-Tea",
+          "slug": "Green-Tea"
+        },
+        "havicat": {
+          "dir": "62-Havicat",
+          "slug": "Havicat"
+        },
+        "hawas-ice": {
+          "dir": "21-Hawas-Ice",
+          "slug": "Hawas-Ice"
+        },
+        "hudson-valley": {
+          "dir": "39-PentaHouse",
+          "slug": "PentaHouse"
+        },
+        "imagination": {
+          "dir": "38-Imagination",
+          "slug": "Imagination"
+        },
+        "invictus": {
+          "dir": "41-Invictus",
+          "slug": "Invictus"
+        },
+        "khamrah": {
+          "dir": "15-Khamrah",
+          "slug": "Khamrah"
+        },
+        "khamrah-qahwa": {
+          "dir": "32-Khamrah-Qahwa",
+          "slug": "Khamrah-Qahwa"
+        },
+        "kirke": {
+          "dir": "47-Kirke",
+          "slug": "Kirke"
+        },
+        "kirke-tiziana-terenzi": {
+          "dir": "47-Kirke",
+          "slug": "Kirke"
+        },
+        "kreasi-berry-candies": {
+          "dir": "50-Berry-Candy",
+          "slug": "Berry-Candy"
+        },
+        "kreasi-dark-oud-rose": {
+          "dir": "28-Kreasi-Dark-Oud-Rose",
+          "slug": "Kreasi-Dark-Oud-Rose"
+        },
+        "lavender-musk": {
+          "dir": "71-Lavender-Veil",
+          "slug": "Lavender-Veil"
+        },
+        "lavender-veil": {
+          "dir": "71-Lavender-Veil",
+          "slug": "Lavender-Veil"
+        },
+        "le-male-elixir": {
+          "dir": "75-Le-Male-Elixir",
+          "slug": "Le-Male-Elixir"
+        },
+        "le-male-le-parfum": {
+          "dir": "44-Le-Male-Le-Parfum",
+          "slug": "Le-Male-Le-Parfum"
+        },
+        "libre": {
+          "dir": "5-Libre",
+          "slug": "Libre"
+        },
+        "light-blue": {
+          "dir": "35-Light-Blue",
+          "slug": "Light-Blue"
+        },
+        "limperatrice": {
+          "dir": "36-LImperatrice",
+          "slug": "LImperatrice"
+        },
+        "lombre-dans-leau": {
+          "dir": "23-LOmbre-Dans-LEau",
+          "slug": "LOmbre-Dans-LEau"
+        },
+        "lv-afternoon-swim": {
+          "dir": "46-Afternoon-Swim",
+          "slug": "Afternoon-Swim"
+        },
+        "marbella": {
+          "dir": "68-Marbella",
+          "slug": "Marbella"
+        },
+        "marfa": {
+          "dir": "22-Marfa",
+          "slug": "Marfa"
+        },
+        "marshmallow": {
+          "dir": "45-Marshmallow-81",
+          "slug": "Marshmallow-81"
+        },
+        "marshmallow-81": {
+          "dir": "45-Marshmallow-81",
+          "slug": "Marshmallow-81"
+        },
+        "miami-tabac": {
+          "dir": "74-Tabac-28-Miami",
+          "slug": "Tabac-28-Miami"
+        },
+        "monarcho-royal": {
+          "dir": "31-Monarcho-Royal",
+          "slug": "Monarcho-Royal"
+        },
+        "moroccan-sunset": {
+          "dir": "19-Moroccan-Sunset",
+          "slug": "Moroccan-Sunset"
+        },
+        "my-way": {
+          "dir": "1-My-Way",
+          "slug": "My-Way"
+        },
+        "my-way-nectar": {
+          "dir": "63-My-Way-Nectar",
+          "slug": "My-Way-Nectar"
+        },
+        "mykonos-crimson": {
+          "dir": "48-Crimson",
+          "slug": "Crimson"
+        },
+        "mykonos-pink-drops": {
+          "dir": "51-Bianco-Latte",
+          "slug": "Bianco-Latte"
+        },
+        "myslf": {
+          "dir": "64-YeeSel-MYSLF",
+          "slug": "YeeSel-MYSLF"
+        },
+        "night-out": {
+          "dir": "67-Night-Out",
+          "slug": "Night-Out"
+        },
+        "on-the-rock": {
+          "dir": "58-On-The-Rock",
+          "slug": "On-The-Rock"
+        },
+        "on-the-rocks": {
+          "dir": "58-On-The-Rock",
+          "slug": "On-The-Rock"
+        },
+        "only-the-brave": {
+          "dir": "87-Only-The-Brave",
+          "slug": "Only-The-Brave"
+        },
+        "orgasm": {
+          "dir": "12-Orgasm",
+          "slug": "Orgasm"
+        },
+        "oud-bukiyah": {
+          "dir": "18-Oud-Bukiyah",
+          "slug": "Oud-Bukiyah"
+        },
+        "oud-for-greatness": {
+          "dir": "16-Oud-for-Greatness",
+          "slug": "Oud-for-Greatness"
+        },
+        "pentahouse": {
+          "dir": "39-PentaHouse",
+          "slug": "PentaHouse"
+        },
+        "philea": {
+          "dir": "69-Philea",
+          "slug": "Philea"
+        },
+        "pink-chiffon": {
+          "dir": "20-Pink-Chiffon",
+          "slug": "Pink-Chiffon"
+        },
+        "red-tobacco": {
+          "dir": "8-Red-Tobacco",
+          "slug": "Red-Tobacco"
+        },
+        "reef-33": {
+          "dir": "29-Reef-33",
+          "slug": "Reef-33"
+        },
+        "roses-vanille": {
+          "dir": "9-Roses-Vanille",
+          "slug": "Roses-Vanille"
+        },
+        "s-o-t-b": {
+          "dir": "2-S-O-T-B",
+          "slug": "S-O-T-B"
+        },
+        "santal-33": {
+          "dir": "82-Santal-33",
+          "slug": "Santal-33"
+        },
+        "sauvage": {
+          "dir": "37-Sauvage",
+          "slug": "Sauvage"
+        },
+        "sauvage-elixir": {
+          "dir": "76-Savage-Elixir",
+          "slug": "Savage-Elixir"
+        },
+        "savage-elixir": {
+          "dir": "76-Savage-Elixir",
+          "slug": "Savage-Elixir"
+        },
+        "scandalous": {
+          "dir": "14-Scandalous",
+          "slug": "Scandalous"
+        },
+        "signature-of-california": {
+          "dir": "57-Signature-of-California",
+          "slug": "Signature-of-California"
+        },
+        "silver-mountain-water": {
+          "dir": "55-Silver-Mountain-Water",
+          "slug": "Silver-Mountain-Water"
+        },
+        "silver-scent-jacques-bogart": {
+          "dir": "61-Silver-Scent-Jacques-Bogart",
+          "slug": "Silver-Scent-Jacques-Bogart"
+        },
+        "sorentos": {
+          "dir": "66-Sorentos",
+          "slug": "Sorentos"
+        },
+        "stellar-times": {
+          "dir": "81-Stellar-Times",
+          "slug": "Stellar-Times"
+        },
+        "stronger-with-you-intensely": {
+          "dir": "43-Stronger-With-You-Intensely",
+          "slug": "Stronger-With-You-Intensely"
+        },
+        "supermacy-collectors-edition": {
+          "dir": "80-Supermacy-Collectors-Edition",
+          "slug": "Supermacy-Collectors-Edition"
+        },
+        "symphony": {
+          "dir": "30-Symphony",
+          "slug": "Symphony"
+        },
+        "tabac-28-miami": {
+          "dir": "74-Tabac-28-Miami",
+          "slug": "Tabac-28-Miami"
+        },
+        "teh-keraton": {
+          "dir": "77-Teh-Keraton",
+          "slug": "Teh-Keraton"
+        },
+        "the-noir-xx": {
+          "dir": "73-The-Noir-XX",
+          "slug": "The-Noir-XX"
+        },
+        "tuberoza-x": {
+          "dir": "83-Tuberoza-x",
+          "slug": "Tuberoza-x"
+        },
+        "untamed": {
+          "dir": "54-Bal-dafrique",
+          "slug": "Bal-dafrique"
+        },
+        "vibrato": {
+          "dir": "66-Sorentos",
+          "slug": "Sorentos"
+        },
+        "wulong-cha": {
+          "dir": "52-Wulong-Cha",
+          "slug": "Wulong-Cha"
+        },
+        "wulong-cha-nishane": {
+          "dir": "52-Wulong-Cha",
+          "slug": "Wulong-Cha"
+        },
+        "yara-pink": {
+          "dir": "17-Yara-Pink",
+          "slug": "Yara-Pink"
+        },
+        "yeesel-myslf": {
+          "dir": "64-YeeSel-MYSLF",
+          "slug": "YeeSel-MYSLF"
+        },
+        "yeesel-ye": {
+          "dir": "24-YeeSel-Ye",
+          "slug": "YeeSel-Ye"
+        }
       };
-      var path = window.location.pathname;
-      var parts = path.replace(/^\/+|\/+$/g, "").split("/");
+      var path = window.location.pathname || "/";
+      var trimmed = path.replace(/^\/+|\/+$/g, "");
+      if (!trimmed) return;
+      var parts = trimmed.split("/");
       var first = parts[0] || "";
       var decoded = first;
       try { decoded = decodeURIComponent(first); } catch (e) {}
       var key = decoded.toLowerCase();
-      var target = ROUTES[key];
-      if (target && first !== target) {
-        parts[0] = target;
-        var trailing = (path.endsWith("/") || parts.length === 1) ? "/" : "";
-        window.location.replace("/" + parts.join("/") + trailing + window.location.search + window.location.hash);
+
+      if (key === "admin") {
+        if (first !== "admin") {
+          parts[0] = "admin";
+          var t = (path.endsWith("/") || parts.length === 1) ? "/" : "";
+          window.location.replace("/" + parts.join("/") + t + window.location.search + window.location.hash);
+        }
+        return;
+      }
+
+      var route = ROUTES[key];
+      var isSingle = parts.length === 1 || (parts.length === 2 && parts[1].toLowerCase() === "index.html");
+      if (route && isSingle) {
+        document.documentElement.classList.add("loading");
+        var cleanUrl = "/" + route.slug + "/" + window.location.search + window.location.hash;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", cleanUrl);
+        }
+        fetch("/" + route.dir + "/index.html")
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.text();
+          })
+          .then(function (html) {
+            document.open();
+            document.write(html);
+            document.close();
+          })
+          .catch(function () {
+            document.documentElement.classList.remove("loading");
+          });
       }
     })();
   </script>
   <style>
+    .loading body{visibility:hidden}
     body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAFAF8;color:#141414;font-family:system-ui,sans-serif;text-align:center;padding:24px}
     a{color:#141414}
   </style>

@@ -151,7 +151,7 @@ function initSelect(){
   (typeof VARIANTS!=="undefined"?VARIANTS:[]).forEach(v=>{
     const o=document.createElement("option");o.value=v.slug;o.textContent=v.name;sel.appendChild(o);
   });
-  sel.value="9-AM-Dive";
+  sel.value=(VARIANTS.find(x=>x.slug==="Fructo-Fougere")||VARIANTS[0]||{}).slug||"";
   sel.onchange=()=>{ loadVariant(); };
   buildAccEdit([["Fruity",100],["Green",96],["Woody",93],["Citrus",82],["Aromatic",80]]);
   loadVariant();bind();
@@ -181,7 +181,7 @@ async function loadVariant(){
   const v=(VARIANTS||[]).find(x=>x.slug===sl);
   if(!v) return;
   AUTO.name=v.name;
-  const f=FRAG[sl]||{};
+  const f=FRAG[v.fragKey||sl]||FRAG[sl]||{};
   let accs=null;
   if(f.accords){ accs=f.accords.slice(0,5).map(([a,p])=>[a.charAt(0).toUpperCase()+a.slice(1),p]); buildAccEdit(accs); }
   else { accs=accRows(); }
@@ -197,7 +197,7 @@ async function loadVariant(){
   lastSig="";
 
   try{
-    const html=await (await fetch(`../${sl}/`)).text();
+    const html=await (await fetch(`../${v.dir||sl}/`)).text();
     if(loadId!==variantLoadId) return;
     const doc=new DOMParser().parseFromString(html,"text/html");
     const g=q=>[...doc.querySelectorAll(q)].map(e=>e.textContent.trim()).filter(Boolean);
